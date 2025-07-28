@@ -11,8 +11,6 @@ class PlainTextRequest(BaseModel):
 
 class AgentResponse(BaseModel):
     text: str | None = None
-    moduleResponse: dict | None = None
-    products: list[dict] | None = None
 
 
 class AllMessagesResponse(BaseModel):

@@ -2,7 +2,7 @@ from coach.api.agent import agent_router
 from coach.api.agent.agent import CoachAgent
 from coach.api.agent.db_requests import get_message_history
 from coach.api.chat.dto import Paging
-from coach.api.chat.schemas import AgentResponse, PlainTextRequest, AllMessagesResponse
+from coach.api.chat.schemas import AgentResponse, PromptTextRequest, AllMessagesResponse
 from coach.api.chat.utils import prepare_api_messages
 from coach.core.wrappers import CoachResponseWrapper
 
@@ -23,12 +23,9 @@ async def get_all_chat_messages(
 @agent_router.post("/{chatId}")
 async def create_message(
     chatId: str,
-    search_request: PlainTextRequest,
+    prompt_request: PromptTextRequest,
 ) -> CoachResponseWrapper[AgentResponse]:
     message_history = await get_message_history(chatId)
-    agent = CoachAgent(message_history)
-    response = await agent.run(search_request.text)
+    agent = CoachAgent(message_history, prompt_request.promptTemplate)
+    response = await agent.run(prompt_request.text)
     return CoachResponseWrapper(data=AgentResponse(text=response))
-
-
-

@@ -5,7 +5,6 @@ from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_core.messages import SystemMessage
 from langchain_mongodb import MongoDBChatMessageHistory
 
-from coach.api.agent.prompts import global_agent_prompts
 from coach.api.agent.tools import query_semantic_tool
 from coach.api.agent.db_requests import save_messages
 from coach.core.config import settings
@@ -13,7 +12,7 @@ from coach.core.config import settings
 
 
 class CoachAgent:
-    def __init__(self, message_history: MongoDBChatMessageHistory):
+    def __init__(self, message_history: MongoDBChatMessageHistory, prompt_template: str):
         self.message_history = message_history
         self.tools = [
             query_semantic_tool,
@@ -21,7 +20,7 @@ class CoachAgent:
         self.LLM = settings.LLM.bind_tools(self.tools)
 
         self.prompt = ChatPromptTemplate.from_messages([
-            SystemMessage(content=global_agent_prompts.system_prompt),
+            SystemMessage(content=prompt_template),
             ("human", "{content}"),
             MessagesPlaceholder(variable_name="agent_scratchpad")
         ])

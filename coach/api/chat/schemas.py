@@ -5,8 +5,9 @@ from coach.api.chat.models import ChatModel
 from coach.core.wrappers import CoachResponseWrapper
 
 
-class PlainTextRequest(BaseModel):
+class PromptTextRequest(BaseModel):
     text: str
+    promptTemplate: str
 
 
 class AgentResponse(BaseModel):

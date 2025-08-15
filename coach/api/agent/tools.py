@@ -26,7 +26,6 @@ async def query_semantic_tool(query: str) -> str:
                 "max_num_results": 2
             }]
         )
-        print(response)
         return response.output_text
     except Exception as e:
         print(f"[query_semantic_tool] Error: {e}")

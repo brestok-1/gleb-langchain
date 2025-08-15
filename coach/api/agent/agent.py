@@ -40,7 +40,6 @@ class CoachAgent:
 
     async def run(self, content: str) -> str:
         response = await self.agent_executor.ainvoke({"content": content})
-        print(response)
         asyncio.create_task(save_messages(content, response, self.message_history))
         return response["output"][-1]["text"]
 

@@ -32,7 +32,11 @@ Agent response: Let me walk you through it! Start by sitting comfortably with bo
 class VectorSearchPrompt:
     prompt = """## Task
     
-You must analyze attached files and extract information relevant to the input query. The extracted information must contain an explicit answer to the provided input query. You are not allowed to modify the files content, but only provide the most accurate answer possible."""
+You must analyze attached files and extract information relevant to the input query. The extracted information must contain an explicit answer to the provided input query. You are not allowed to modify the files content, but only provide the most accurate answer possible.
+
+## Input Query
+
+{input_query}"""
 
 
 class CoachPrompts:

@@ -14,10 +14,10 @@ async def query_semantic_tool(query: str) -> str:
     Returns:
         Str: Response based on a relevant text chunks that provide the answer to the user's question."""
     try:
+        prompt = coach_prompts.vector_search.prompt.format(input_query=query)
         response = await settings.OPENAI_CLIENT.responses.create(
             model="gpt-4o-mini",
-            prompt=coach_prompts.vector_search.prompt,
-            input=query,
+            input=prompt,
             max_tool_calls=1,
             temperature=0.0,
             tools=[{
@@ -26,6 +26,7 @@ async def query_semantic_tool(query: str) -> str:
                 "max_num_results": 2
             }]
         )
+        print(response)
         return response.output_text
     except Exception as e:
         print(f"[query_semantic_tool] Error: {e}")

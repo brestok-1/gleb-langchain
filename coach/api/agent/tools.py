@@ -1,5 +1,6 @@
 from langchain_community.tools import tool
 
+from coach.api.agent.prompts import coach_prompts
 from coach.core.config import settings
 
 
@@ -15,6 +16,7 @@ async def query_semantic_tool(query: str) -> str:
     try:
         response = await settings.OPENAI_CLIENT.responses.create(
             model="gpt-4o-mini",
+            prompt=coach_prompts.vector_search.prompt,
             input=query,
             max_tool_calls=1,
             temperature=0.0,

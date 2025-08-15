@@ -29,9 +29,19 @@ Agent response: Let me walk you through it! Start by sitting comfortably with bo
 </Example 1>"""
 
 
+class VectorSearchPrompt:
+    prompt = """## Task
+    
+You must analyze attached files and extract information relevant to the input query. The extracted information must contain an explicit answer to the provided input query. You are not allowed to modify the files content, but only provide the most accurate answer possible."""
+
+
+class CoachPrompts:
+    agent = GlobalAgentPrompts()
+    vector_search = VectorSearchPrompt()
+
 @lru_cache()
-def get_global_agent_prompts() -> GlobalAgentPrompts:
-    return GlobalAgentPrompts()
+def get_prompts() -> CoachPrompts:
+    return CoachPrompts()
 
 
-global_agent_prompts = get_global_agent_prompts()
+coach_prompts = get_prompts()

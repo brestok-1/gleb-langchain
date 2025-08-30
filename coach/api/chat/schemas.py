@@ -14,6 +14,10 @@ class AgentResponse(BaseModel):
     text: str | None = None
 
 
+class AmountOfDocumentsResponse(BaseModel):
+    amountOfDocuments: int
+
+
 class AllMessagesResponse(BaseModel):
     paging: Paging
     data: list[Message]

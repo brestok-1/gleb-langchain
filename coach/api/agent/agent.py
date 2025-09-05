@@ -12,9 +12,9 @@ from coach.core.config import settings
 
 
 class CoachAgent:
-    def __init__(self, message_history: MongoDBChatMessageHistory, prompt_template: str, last_3_msg: list):
+    def __init__(self, message_history: MongoDBChatMessageHistory, prompt_template: str, last_5_msg: list):
         self.message_history = message_history
-        self.flat_msgs = [msg for m in last_3_msg for msg in (m if isinstance(m, list) else [m])]
+        self.flat_msgs = [msg for m in last_5_msg for msg in (m if isinstance(m, list) else [m])]
         self.tools = [
             query_semantic_tool,
         ]

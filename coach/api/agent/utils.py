@@ -14,7 +14,7 @@ async def get_amount_of_docs() -> int:
 
 
 
-def get_last_5_messages(channel_id: str) -> List:
+def get_last_3_messages(channel_id: str) -> List:
     collection = settings.MONGO_CLIENT["coach"]["messages"]
 
     cursor = collection.find(
@@ -34,12 +34,12 @@ def get_last_5_messages(channel_id: str) -> List:
             msg_type = parsed.get("type")
             content = parsed.get("data", {}).get("content", "")
 
-            if msg_type == "human" and len(human_messages) < 5:
+            if msg_type == "human" and len(human_messages) < 3:
                 human_messages.append(HumanMessage(content=content))
-            elif msg_type == "ai" and len(ai_messages) < 5:
+            elif msg_type == "ai" and len(ai_messages) < 3:
                 ai_messages.append(AIMessage(content=content))
 
-            if len(human_messages) == 5 and len(ai_messages) == 5:
+            if len(human_messages) == 3 and len(ai_messages) == 3:
                 break
 
         except (json.JSONDecodeError, KeyError):

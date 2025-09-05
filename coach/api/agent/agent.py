@@ -12,8 +12,9 @@ from coach.core.config import settings
 
 
 class CoachAgent:
-    def __init__(self, message_history: MongoDBChatMessageHistory, prompt_template: str):
+    def __init__(self, message_history: MongoDBChatMessageHistory, prompt_template: str, last_3_msg: list):
         self.message_history = message_history
+        self.flat_msgs = [msg for m in last_3_msg for msg in (m if isinstance(m, list) else [m])]
         self.tools = [
             query_semantic_tool,
         ]
@@ -21,6 +22,7 @@ class CoachAgent:
 
         self.prompt = ChatPromptTemplate.from_messages([
             SystemMessage(content=prompt_template),
+            *self.flat_msgs,
             ("human", "{content}"),
             MessagesPlaceholder(variable_name="agent_scratchpad")
         ])

@@ -1,7 +1,7 @@
 from coach.api.agent import agent_router
 from coach.api.agent.agent import CoachAgent
 from coach.api.agent.db_requests import get_message_history
-from coach.api.agent.utils import get_amount_of_docs
+from coach.api.agent.utils import get_amount_of_docs, get_last_3_messages
 from coach.api.chat.dto import Paging
 from coach.api.chat.schemas import AgentResponse, PromptTextRequest, AllMessagesResponse, AmountOfDocumentsResponse
 from coach.api.chat.utils import prepare_api_messages
@@ -26,8 +26,9 @@ async def create_message(
     chatId: str,
     prompt_request: PromptTextRequest,
 ) -> CoachResponseWrapper[AgentResponse]:
+    last_3_msg = get_last_3_messages(chatId),
     message_history = await get_message_history(chatId)
-    agent = CoachAgent(message_history, prompt_request.promptTemplate)
+    agent = CoachAgent(message_history, prompt_request.promptTemplate, last_3_msg)
     response = await agent.run(prompt_request.text)
     return CoachResponseWrapper(data=AgentResponse(text=response))
 

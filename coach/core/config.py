@@ -12,11 +12,16 @@ load_dotenv()
 
 class BaseConfig:
     BASE_DIR: pathlib.Path = pathlib.Path(__file__).parent.parent.parent
-    DB_CLIENT = motor.motor_asyncio.AsyncIOMotorClient(os.getenv('MONGO_DB_URL')).coach
+    DB_CLIENT = motor.motor_asyncio.AsyncIOMotorClient(os.getenv('MONGO_DB_URL')).Coach
+    ADMIN_ID = os.getenv('ADMIN_ID')
+
     LLM = ChatOpenAI(model="gpt-4.1-mini", temperature=0.3, use_responses_api=True)
     OPENAI_CLIENT = AsyncClient(api_key=os.getenv('OPENAI_API_KEY'))
     MONGO_CLIENT = MongoClient(os.getenv('MONGO_DB_URL'))
     VS_ID = os.getenv('VS_ID')
+
+    SECRET_KEY = os.getenv('SECRET_KEY')
+
 
 class DevelopmentConfig(BaseConfig):
     Issuer = "http://localhost:8000"

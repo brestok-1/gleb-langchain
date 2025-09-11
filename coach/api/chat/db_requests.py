@@ -8,28 +8,31 @@ from coach.api.chat.schemas import ChatTitleRequest
 from coach.core.config import settings
 
 
-async def get_chat_obj(chat_id: str) -> ChatModel:
-    chat = await settings.DB_CLIENT.chats.find_one({"id": chat_id})
+async def get_chat_obj(chat_id: str, user_id: str) -> ChatModel:
+    find_query = {"id": chat_id, "userId": user_id} if user_id != settings.ADMIN_ID else {"id": chat_id}
+    chat = await settings.DB_CLIENT.chats.find_one(find_query)
     if not chat:
         raise HTTPException(status_code=404, detail="Chat not found")
     return ChatModel.from_mongo(chat)
 
 
-async def create_chat_obj() -> ChatModel:
-    chat = ChatModel()
+async def create_chat_obj(user_id: str) -> ChatModel:
+    chat = ChatModel(userId=user_id)
     await settings.DB_CLIENT.chats.insert_one(chat.to_mongo())
     return chat
 
 
-async def delete_chat_obj(chat_id: str) -> None:
-    chat = await settings.DB_CLIENT.chats.find_one({"id": chat_id})
+async def delete_chat_obj(chat_id: str, user_id: str) -> None:
+    find_query = {"id": chat_id, "userId": user_id} if user_id != settings.ADMIN_ID else {"id": chat_id}
+    chat = await settings.DB_CLIENT.chats.find_one(find_query)
     if not chat:
         raise HTTPException(status_code=404, detail="Chat not found")
     await settings.DB_CLIENT.chats.delete_one({"id": chat_id})
 
 
-async def update_chat_obj_title(chat_id: str, chat_request: ChatTitleRequest) -> ChatModel:
-    chat = await settings.DB_CLIENT.chats.find_one({"id": chat_id})
+async def update_chat_obj_title(chat_id: str, chat_request: ChatTitleRequest, user_id: str) -> ChatModel:
+    find_query = {"id": chat_id, "userId": user_id} if user_id != settings.ADMIN_ID else {"id": chat_id}
+    chat = await settings.DB_CLIENT.chats.find_one(find_query)
     if not chat:
         raise HTTPException(status_code=404, detail="Chat not found")
     chat = ChatModel.from_mongo(chat)
@@ -38,11 +41,12 @@ async def update_chat_obj_title(chat_id: str, chat_request: ChatTitleRequest) ->
     return chat
 
 
-async def get_all_chats_obj(page_size: int, page_index: int) -> tuple[list[ChatModel], int]:
+async def get_all_chats_obj(page_size: int, page_index: int, user_id: str) -> tuple[list[ChatModel], int]:
     skip = page_size * page_index
+    filter_query = {} if user_id == settings.ADMIN_ID else {"userId": user_id}
     objects, total_count = await asyncio.gather(
         settings.DB_CLIENT.chats
-        .find({})
+        .find(filter_query)
         .sort("_id", -1)
         .skip(skip)
         .limit(page_size)

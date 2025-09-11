@@ -11,8 +11,8 @@ def create_app() -> FastAPI:
     from coach.api.agent import agent_router
     app.include_router(agent_router, tags=["agent"])
 
-
-
+    from coach.api.account import user_router
+    app.include_router(user_router, tags=["user"])
 
     app.add_middleware(
         CORSMiddleware,

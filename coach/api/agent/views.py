@@ -43,7 +43,7 @@ async def create_message(
         get_message_history(chatId),
         get_chat_obj(chatId, account.account_id),
     )
-    agent = CoachAgent(message_history, prompt_request.promptTemplate, last_3_msg)
+    agent = CoachAgent(message_history, last_3_msg, prompt_request.promptTemplate)
     response = await agent.run(prompt_request.text)
     return CoachResponseWrapper(data=AgentResponse(text=response))
 

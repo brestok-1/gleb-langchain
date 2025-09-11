@@ -5,6 +5,7 @@ from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_core.messages import SystemMessage
 from langchain_mongodb import MongoDBChatMessageHistory
 
+from coach.api.agent.prompts import coach_prompts
 from coach.api.agent.tools import query_semantic_tool
 from coach.api.agent.db_requests import save_messages
 from coach.core.config import settings
@@ -12,7 +13,9 @@ from coach.core.config import settings
 
 
 class CoachAgent:
-    def __init__(self, message_history: MongoDBChatMessageHistory, prompt_template: str, last_3_msg: list):
+    def __init__(self, message_history: MongoDBChatMessageHistory, last_3_msg: list, prompt_template: str):
+        if prompt_template is None:
+            prompt_template = coach_prompts.agent_prompts.system_prompt
         self.message_history = message_history
         self.flat_msgs = [msg for m in last_3_msg for msg in (m if isinstance(m, list) else [m])]
         self.tools = [

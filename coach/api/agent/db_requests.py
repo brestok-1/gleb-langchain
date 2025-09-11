@@ -14,7 +14,7 @@ async def get_message_history(
         client=settings.MONGO_CLIENT,
         connection_string=None,
         session_id_key="sessionId",
-        database_name="coach",
+        database_name="Coach_deploy",
         collection_name="messages",
     )
     return message_history

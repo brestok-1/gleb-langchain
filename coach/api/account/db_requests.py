@@ -1,3 +1,5 @@
+import asyncio
+
 from fastapi import HTTPException
 
 from coach.api.account.model import UserModel
@@ -7,7 +9,7 @@ from coach.core.security import verify_password
 
 async def post_user_obj(email, password) -> UserModel:
     user = UserModel(email=email, password=password)
-    check = settings.DB_CLIENT.users.find_one({"email": email})
+    check = await settings.DB_CLIENT.users.find_one({"email": email})
     if check:
         raise HTTPException(status_code=409, detail="Email already registered")
     await settings.DB_CLIENT.users.insert_one(user.to_mongo())

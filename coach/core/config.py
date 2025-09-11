@@ -12,7 +12,7 @@ load_dotenv()
 
 class BaseConfig:
     BASE_DIR: pathlib.Path = pathlib.Path(__file__).parent.parent.parent
-    DB_CLIENT = motor.motor_asyncio.AsyncIOMotorClient(os.getenv('MONGO_DB_URL')).Coach
+    DB_CLIENT = motor.motor_asyncio.AsyncIOMotorClient(os.getenv('MONGO_DB_URL')).Coach_deploy
     ADMIN_ID = os.getenv('ADMIN_ID')
 
     LLM = ChatOpenAI(model="gpt-4.1-mini", temperature=0.3, use_responses_api=True)

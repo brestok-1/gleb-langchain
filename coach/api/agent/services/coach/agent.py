@@ -1,15 +1,14 @@
 import asyncio
 
 from langchain.agents import create_tool_calling_agent, AgentExecutor
-from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_core.messages import SystemMessage
+from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_mongodb import MongoDBChatMessageHistory
 
-from coach.api.agent.prompts import coach_prompts
-from coach.api.agent.tools import query_semantic_tool
 from coach.api.agent.db_requests import save_messages
+from coach.api.agent.services.coach.tools import query_semantic_tool
+from coach.api.agent.services.prompts import coach_prompts
 from coach.core.config import settings
-
 
 
 class CoachAgent:

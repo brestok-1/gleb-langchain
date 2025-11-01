@@ -4,7 +4,7 @@ from fastapi import Depends
 
 from coach.api.account.dto import Account
 from coach.api.agent import agent_router
-from coach.api.agent.agent import CoachAgent
+from coach.api.agent.services import CoachAgent
 from coach.api.agent.db_requests import get_message_history
 from coach.api.agent.utils import get_amount_of_docs, get_last_3_messages
 from coach.api.chat.db_requests import get_chat_obj

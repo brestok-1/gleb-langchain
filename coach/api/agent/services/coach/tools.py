@@ -1,6 +1,6 @@
 from langchain_community.tools import tool
 
-from coach.api.agent.prompts import coach_prompts
+from coach.api.agent.services.prompts import coach_prompts
 from coach.core.config import settings
 
 
